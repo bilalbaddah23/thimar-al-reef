@@ -1,0 +1,1 @@
+Local ASP.NET Core release and browser checks passed on 16 December 2026. See qa/ for scope. IIS deployment and live orders were not tested.

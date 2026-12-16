@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "widths": [
+    360,
+    1366
+  ],
+  "checks": [
+    "No horizontal overflow",
+    "Product photos loaded",
+    "No-match search and reset",
+    "Ascending price sort",
+    "Photo dialog",
+    "Save, filter and remove favourite"
+  ]
+}

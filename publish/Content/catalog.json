@@ -1,0 +1,36 @@
+{
+  "brand": "Thimar Al Reef",
+  "products": [
+    {
+      "title": "Molasses Pomgranate (Jar) \u2013 Thimar Al Reef",
+      "url": "https://madebynaturelb.com/shop/pomgranate-molasses-jar-thimar-al-rif/",
+      "image": "https://madebynaturelb.com/wp-content/uploads/2025/07/Molasses-Pomgranate-Jar-Thimar-Al-Rif-scaled.jpeg",
+      "price": "15.00",
+      "file": "pomgranate-molasses-jar-thimar-al-rif.jpeg"
+    },
+    {
+      "title": "Olive Salad (Jar) \u2013 Thimar Al Reef",
+      "url": "https://madebynaturelb.com/shop/olive-salad-jar-thimar-al-rif/",
+      "image": "https://madebynaturelb.com/wp-content/uploads/2025/07/Olive-Salad-Jar-Thimar-Al-Rif-scaled.jpeg",
+      "price": "6.00",
+      "file": "olive-salad-jar-thimar-al-rif.jpeg"
+    },
+    {
+      "title": "Pumpkin Jam (Jar) \u2013 Thimar Al Reef",
+      "url": "https://madebynaturelb.com/shop/pumpkin-jam-jar-thimar-al-rif/",
+      "image": "https://madebynaturelb.com/wp-content/uploads/2025/07/Pumpkin-Jam-Jar-Thimar-Al-Rif-scaled.jpeg",
+      "price": "5.00",
+      "file": "pumpkin-jam-jar-thimar-al-rif.jpeg"
+    },
+    {
+      "title": "Fig Jam (Jar) \u2013 Thimar Al Reef",
+      "url": "https://madebynaturelb.com/shop/fig-jam-jar-thimar-al-rif/",
+      "image": "https://madebynaturelb.com/wp-content/uploads/2025/07/Fig-Jam-Jar-Thimar-Al-Rif-scaled.jpeg",
+      "price": "10.00",
+      "file": "fig-jam-jar-thimar-al-rif.jpeg"
+    }
+  ],
+  "currency": "USD",
+  "checked": "2026-12-16",
+  "marketplace": "https://madebynaturelb.com/shop/?filter_brands=thimar-al-rif"
+}
