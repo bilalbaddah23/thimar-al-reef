@@ -6,3 +6,23 @@ figure{margin:0;position:relative}img{display:block;width:100%;object-fit:cover}
 #collection,footer{padding:5% 6%}h2{font-size:clamp(40px,4vw,72px);margin:0 auto 0 0}.bar{flex-wrap:wrap}#status,article a{font-size:14px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 2%;margin-top:28px}article{position:relative}.photo{width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--paper);cursor:zoom-in}.photo img{aspect-ratio:1;transition:transform .4s}.photo:hover img{transform:scale(1.05)}.save,#close{position:absolute;right:12px;top:12px;background:white;color:var(--ink);font-size:26px;padding:0;width:46px;height:46px;border:0}.row{justify-content:space-between;align-items:baseline}h3{font-size:19px;margin:12px 0}footer{background:var(--paper)}dialog{border:none;padding:0;color:inherit;max-width:90vw}dialog img{height:70vh;object-fit:contain}dialog p{margin:15px}dialog::backdrop{background:#151412ad}
 @media(max-width:850px){nav{display:none}.logo{font-size:27px}header button{white-space:nowrap;font-size:14px}.hero{grid-template-columns:1fr}.copy{padding:10% 6%}figure img{height:90vw}#grid{grid-template-columns:1fr 1fr;gap:30px 14px}.bar{gap:10px}.bar h2{width:100%;margin:15px 0}.bar input,.bar select{width:47%;padding:10px;font-size:14px}h3{font-size:16px}.row{display:block}.save{width:36px;height:36px;right:5px;top:5px;font-size:22px}article a{display:block;margin-top:8px}footer{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Easier buying */
+a.buy{display:inline-block;margin-top:4px;padding:9px 18px;border:1px solid;border-radius:40px;text-decoration:none;font-size:14px;transition:background .2s,color .2s}a.buy:hover,a.buy:focus-visible{background:var(--ink);color:#fff}
+dialog .buy{margin:0 15px 15px;background:var(--ink);color:#fff}dialog .buy:hover{opacity:.9}
+footer .how{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:#fffdf8;transition:box-shadow .3s}header.m-scrolled{box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 24px -16px rgba(0,0,0,.25)}
+/* Motion */
+.m-on .copy>*{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.m-on .copy>:nth-child(2){transition-delay:.1s}.m-on .copy>:nth-child(3){transition-delay:.2s}.m-on .copy>:nth-child(4){transition-delay:.3s}
+.m-on figure img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.m-on figure{overflow:hidden}
+.m-on figcaption{opacity:0;transform:translateY(12px);transition:opacity .7s .6s,transform .7s .6s}
+.m-in .copy>*,.m-in figcaption{opacity:1;transform:none}.m-in figure img{transform:none}
+.m-rise{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.m-rise.m-show{opacity:1;transform:none}
+.save{transition:transform .2s}.save:active{transform:scale(.85)}
+dialog[open]{animation:m-pop .3s cubic-bezier(.2,.7,.2,1)}@keyframes m-pop{from{opacity:0;transform:scale(.96)}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+@media(max-width:850px){a.buy{display:block;text-align:center;margin-top:8px;padding:9px 8px}}
+#grid article{display:flex;flex-direction:column}#grid article a.buy{margin-top:auto;align-self:flex-start}footer .how{margin-top:22px}
+@media(max-width:850px){#grid article a.buy{align-self:stretch}}
+#grid .row{margin-bottom:12px}

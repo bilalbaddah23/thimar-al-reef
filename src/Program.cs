@@ -7,6 +7,7 @@ app.Use(async (context, next) =>
     headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'";
     await next();
 });
+app.MapGet("/health", () => Results.Json(new { status = "ok" }));
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.Run();

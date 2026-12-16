@@ -28,10 +28,12 @@ for(const c of cards){
   q('dialog img').src=img.src;
   q('dialog img').alt=img.alt;
   q('dialog p').textContent=img.alt+' · '+c.querySelector('b').textContent;
+  const buy=q('dialog .buy');buy.href=c.querySelector('a.buy').href;buy.setAttribute('aria-label',c.querySelector('a.buy').getAttribute('aria-label'));
   modal.showModal();
  };
 }
 q('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
 saved.onclick=()=>{only=!only;render();q('#collection').scrollIntoView()};
 search.oninput=sort.onchange=render;
 q('#reset').onclick=()=>{only=false;search.value='';render()};
