@@ -15,7 +15,7 @@ public sealed class Settings {
  public string Marketplace{get;init;}=""; public string Category{get;init;}="Lebanon"; public string Tagline{get;init;}=""; public string Intro{get;init;}=""; public string About{get;init;}="";
  public string ContactMode{get;init;}="whatsapp";
  public bool UsesWhatsApp=>ContactMode=="whatsapp";
- public string ContactUrl(string? message=null)=>UsesWhatsApp?"https://wa.me/"+Phone+(string.IsNullOrEmpty(message)?"":"?text="+Uri.EscapeDataString(message)):ContactMode=="marketplace"?Marketplace:Instagram;
+ public string ContactUrl(string? message=null)=>UsesWhatsApp?"https://wa.me/"+Phone+(string.IsNullOrEmpty(message)?"":"?text="+Uri.EscapeDataString(message)):ContactMode=="marketplace"?(string.IsNullOrWhiteSpace(Instagram)?"/shop":Instagram):Instagram;
  public string Hours{get;init;}="Monday–Saturday · 10 AM–8 PM";
  public string Hero{get;init;}="";public string Story{get;init;}="";
  public List<Product> Products{get;init;}=[];
@@ -28,7 +28,7 @@ public sealed class Catalog {
  public Catalog(IWebHostEnvironment environment){
   Settings=JsonSerializer.Deserialize<Settings>(File.ReadAllText(Path.Combine(environment.ContentRootPath,"Content","catalog.json")),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new InvalidOperationException("Missing catalogue.");
   if(Settings.UsesWhatsApp&&!Regex.IsMatch(Settings.Phone,"^961[0-9]{7,8}$"))throw new InvalidOperationException("Invalid shop contact.");
-  if(Settings.ContactMode!="marketplace"&&!Regex.IsMatch(Settings.Instagram,"^https://www\\.instagram\\.com/[A-Za-z0-9._]{1,30}/?$"))throw new InvalidOperationException("Invalid Instagram link: "+Settings.Instagram);
+  if((Settings.ContactMode!="marketplace"||Settings.Instagram.Length>0)&&!Regex.IsMatch(Settings.Instagram,"^https://www\\.instagram\\.com/[A-Za-z0-9._]{1,30}/?$"))throw new InvalidOperationException("Invalid Instagram link: "+Settings.Instagram);
   if(Settings.ContactMode is not ("whatsapp" or "instagram" or "marketplace"))throw new InvalidOperationException("Invalid contact mode.");
   if(Settings.ContactMode=="marketplace"&&(!Settings.Marketplace.StartsWith("https://madebynaturelb.com/")||Products.Any(p=>!p.Source.StartsWith("https://madebynaturelb.com/"))))throw new InvalidOperationException("Invalid marketplace link.");
   if(Products.Count<1||Products.Select(p=>p.Id).Distinct().Count()!=Products.Count)throw new InvalidOperationException("Catalogue is empty or contains duplicate products.");
